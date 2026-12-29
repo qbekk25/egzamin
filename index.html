@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Egzamin inżynierski z informatyki</title>
-<meta name="claude:search" content="Strona do nauki na egzamin inżynierski z informatyki: 217 pytań w 16 działach, każde wyjaśnione prostym językiem. Mapa postępów z kolorowych kafelków, wyszukiwarka, fiszki, quiz ABCD i losowany egzamin próbny. Study site, flashcards and quiz app in Polish, white squared-paper look with yellow highlighter.">
+<meta name="claude:search" content="Strona do nauki na egzamin inżynierski z informatyki: 217 pytań w 16 działach, każde wyjaśnione prostym językiem. Mapa postępów z kolorowych kafelków, wyszukiwarka, fiszki, quiz ABCD, dzienny plan nauki i losowany egzamin próbny. Study site, flashcards and quiz app in Polish, white squared-paper look with yellow highlighter.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#15171c);--ink:light-dark(#17181c,#f1f1ee);--soft:light-dark(#5c5f68,#a9acb5);--line:light-dark(#d9dce3,#343842);--fill:light-dark(#f3f4f6,#20232a);--hi:#ffe14d;--pen:light-dark(#1f3fd0,#93a7ff);--ok:light-dark(#12824c,#3fc383);--mid:light-dark(#e08a00,#ffb13d);--no:light-dark(#d02b3f,#ff6b7c)}
@@ -38,11 +38,12 @@ main{min-height:80vh;padding-bottom:64px}
 .ts{display:flex;flex-wrap:wrap;gap:6px}.t{width:34px;height:34px;border-radius:7px;font:600 13px/30px Lexend,sans-serif;text-align:center;color:var(--ink);text-decoration:none}.t:hover{border-color:var(--ink)}
 .s3{background:var(--ok)!important;border-color:var(--ok)!important}.s2{background:var(--mid)!important;border-color:var(--mid)!important}.s1{background:var(--no)!important;border-color:var(--no)!important}
 .t.s3,.t.s1{color:light-dark(#fff,#15171c)}.t.s2{color:#17181c}
+.plan{border:2px solid var(--ink);border-radius:14px;padding:18px 20px;margin-bottom:26px;display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:14px 28px;align-items:center}.plan h2{font-size:22px;margin-bottom:6px}.plan p{margin:0 0 12px}.plan p:last-child{margin:0}.plan label{font-size:14px;font-weight:500}@media(max-width:640px){.plan{grid-template-columns:minmax(0,1fr)}}
 .keep{margin-top:34px;border-top:1px solid var(--line);padding-top:18px;color:var(--soft)}.keep summary{cursor:pointer;font-weight:600;color:var(--ink);min-height:44px;display:flex;align-items:center}.keep input{max-width:420px}
 </style>
 <section id="v-start">
 <div class="hero"><div class="in"><h1>Egzamin inżynierski z informatyki</h1><p>217 pytań wyjaśnionych tak, żeby zrozumiał ktoś zielony. Każdy kafelek to jedno pytanie: kliknij, przeczytaj i zaznacz, jak Ci poszło.</p><div class="row"><a class="btn main" id="go" href="#q-1-1">Zacznij od pierwszego</a><a class="btn" href="#quiz">Zrób quiz</a><a class="btn" href="#egzamin">Losuj egzamin</a></div></div></div>
-<div class="in map"><div class="sum" id="sum" aria-live="polite"></div><div class="grid" id="map"><p>Wczytuję pytania…</p></div>
+<div class="in map"><div class="plan"><div id="plan"></div><label>Data egzaminu<input type="date" id="ed"></label></div><div class="sum" id="sum" aria-live="polite"></div><div class="grid" id="map"><p>Wczytuję pytania…</p></div>
 <details class="keep"><summary>Przenieś postęp na inny telefon lub komputer</summary><p>Postęp zapisuje się tylko w tej przeglądarce i nikt inny go nie widzi. Skopiuj kod tutaj, a na drugim urządzeniu wklej go i wczytaj.</p><div class="row"><button id="cp">Kopiuj mój kod</button><input id="kod" aria-label="Kod postępu" placeholder="Wklej kod postępu" autocomplete="off"><button id="wcz">Wczytaj kod</button><button id="zer">Wyczyść postęp</button></div><p id="kmsg" role="status" style="margin-top:10px"></p></details></div>
 </section>
 <style>
@@ -68,10 +69,11 @@ main{min-height:80vh;padding-bottom:64px}
 .pick{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}.pick label{flex:1 1 220px;font-size:14px;font-weight:500}.card{border:2px solid var(--ink);border-radius:16px;padding:clamp(20px,4vw,38px);max-width:820px;min-height:300px;display:flex;flex-direction:column;justify-content:center}
 .card h3{font-size:clamp(23px,3.4vw,32px);margin:6px 0 14px}.card .meta{color:var(--soft);font-size:14.5px}.card .hum{margin:4px 0 14px}.act{max-width:820px;margin-top:14px}.act .rate{position:static;border:0;padding:0}.act .main{width:100%}
 .opt{display:grid;gap:10px;margin:8px 0 14px}.opt button{justify-content:flex-start;text-align:left;font-weight:500;line-height:1.4;width:100%}.opt .good{background:var(--ok);border-color:var(--ok);color:light-dark(#fff,#15171c)}.opt .bad{background:var(--no);border-color:var(--no);color:light-dark(#fff,#15171c)}.opt button:disabled{cursor:default}
+.bl{border:0;background:none;color:var(--soft);font-weight:500;font-size:14.5px;padding:8px 0;text-decoration:underline;text-underline-offset:3px;min-height:44px}.bl:hover{background:none;color:var(--ink)}.blm{font-size:14.5px;overflow-wrap:anywhere}.card details{margin-top:4px}.card summary{cursor:pointer;font-weight:600;color:var(--pen);min-height:44px;display:flex;align-items:center}
 .big{font-size:clamp(48px,9vw,84px);font-weight:700;line-height:1;margin:0 0 10px}.bar{height:8px;border-radius:5px;background:var(--fill);max-width:820px;margin-bottom:14px;overflow:hidden}.bar i{display:block;height:100%;background:var(--pen)}
 </style>
-<section id="v-fiszki" class="in wide" hidden><h2>Fiszki</h2><p class="lead">Przeczytaj pytanie, odpowiedz na głos i dopiero wtedy odkryj odpowiedź. Najpierw wracają pytania, których nie umiesz.</p><div class="pick"><label>Dział<select id="fd"></select></label><label>Które pytania<select id="fk"><option value="x">Wszystkie poza umianymi</option><option value="1">Tylko „nie umiem” i „prawie”</option><option value="a">Wszystkie</option></select></label></div><div id="fb"></div></section>
-<section id="v-quiz" class="in wide" hidden><h2>Quiz ABCD</h2><p class="lead">80 pytań testowych, po 5 z każdego działu. Po każdej odpowiedzi zobaczysz wyjaśnienie.</p><div class="pick"><label>Dział<select id="zd"></select></label></div><div id="zb"></div></section>
+<section id="v-fiszki" class="in wide" hidden><h2>Fiszki</h2><p class="lead">Przeczytaj pytanie, odpowiedz na głos i dopiero wtedy odkryj odpowiedź. Jedna runda to najwyżej 20 kart, a pytania, których nie umiesz, wracają pierwsze.</p><div class="pick"><label>Dział<select id="fd"></select></label><label>Które pytania<select id="fk"><option value="p">Plan na dziś</option><option value="x">Wszystkie poza umianymi</option><option value="1">Tylko „nie umiem” i „prawie”</option><option value="a">Wszystkie</option></select></label></div><div id="fb"></div></section>
+<section id="v-quiz" class="in wide" hidden><h2>Quiz ABCD</h2><p class="lead">217 pytań testowych, po jednym do każdego tematu. Ze wszystkich działów naraz losuje się 20. Po każdej odpowiedzi zobaczysz wyjaśnienie.</p><div class="pick"><label>Dział<select id="zd"></select></label></div><div id="zb"></div></section>
 <style>.ex{list-style:none;padding:0;margin:0;max-width:820px}.ex>li{border-bottom:1px solid var(--line);padding:18px 0}.ex h3{font-size:20px;margin:2px 0 6px}.clock{font-size:clamp(40px,7vw,64px);font-weight:700;line-height:1;font-variant-numeric:tabular-nums}.ex details{margin:10px 0}.ex summary{cursor:pointer;font-weight:600;color:var(--pen);min-height:44px;display:flex;align-items:center}.ex .rate{position:static;border:0;padding:4px 0;max-width:520px}</style>
 <section id="v-egzamin" class="in wide" hidden><h2>Egzamin próbny</h2><p class="lead">Losujesz pytania z różnych działów, odpowiadasz na głos albo na kartce, a potem sprawdzasz się i oceniasz. Liczbę pytań i czas ustaw tak, jak jest na Twojej uczelni.</p><div class="pick"><label>Liczba pytań<select id="en"><option>3</option><option>4</option><option>5</option></select></label><label>Czas<select id="et"><option value="10">10 minut</option><option value="20" selected>20 minut</option><option value="30">30 minut</option><option value="60">60 minut</option></select></label></div><div id="eb"></div></section>
 <style>.sc h3{font-size:19px;margin:26px 0 6px}.sc a{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:4px 18px;padding:9px 0;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none}.sc a:hover b{color:var(--pen)}.sc b{font-weight:600}@media(max-width:560px){.sc a{grid-template-columns:minmax(0,1fr)}}</style>
@@ -84,13 +86,25 @@ const $=i=>document.getElementById(i),KEY='egz-inz-v1',NAZ={1:'Nie umiem',2:'Pra
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const norm=s=>s.toLowerCase().replace(/ł/g,'l').normalize('NFD').replace(/[\u0300-\u036f]/g,'');
-let P=[],Z=[],by={},st={},last='',tick;
+let P=[],Z=[],by={},st={},sd={},fd={},ed='',last='',tick;
 const S={f:null,z:null,e:null,s:''};
-try{const o=JSON.parse(localStorage.getItem(KEY)||'{}');st=o.st||{};last=o.last||''}catch(e){}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({st,last}))}catch(e){}};
+try{const o=JSON.parse(localStorage.getItem(KEY)||'{}');st=o.st||{};last=o.last||'';sd=o.sd||{};fd=o.fd||{};ed=o.ed||''}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({st,last,sd,fd,ed}))}catch(e){}};
 const cls=id=>st[id]?'s'+st[id]:'';
 const nr=p=>p.n[0]=='Z'?'Zad. '+p.n.slice(1):p.n;
-const set=(id,v,toggle)=>{if(toggle&&st[id]==v)delete st[id];else st[id]=v;save()};
+const day=(d=new Date())=>Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5;
+const set=(id,v,toggle)=>{if(toggle&&st[id]==v){delete st[id];delete sd[id];delete fd[id]}else{if(!st[id])fd[id]=day();st[id]=v;sd[id]=day()}save()};
+const odm=(n,a,b,c)=>n+' '+(n==1?a:n%10>1&&n%10<5&&(n%100<12||n%100>14)?b:c);
+// powtórka: "nie umiem" po 1 dniu, "prawie" po 3, "umiem" po 10
+const due=p=>st[p.id]&&day()-(sd[p.id]??day())>={1:1,2:3,3:10}[st[p.id]];
+function plan(){
+  const m=ed.match(/^(\d+)-(\d+)-(\d+)$/);if(!m)return null;
+  const left=Date.UTC(+m[1],m[2]-1,+m[3])/864e5-day(),nw=P.filter(p=>!st[p.id]),done=P.filter(p=>fd[p.id]==day()).length;
+  const days=Math.max(1,left-(left>20?3:left>5?2:left>2?1:0)),quota=Math.ceil((nw.length+done)/days);
+  const rep=P.filter(due).sort((a,b)=>st[a.id]-st[b.id]).slice(0,20);
+  return{left,quota,done,nw:left>0?nw.slice(0,Math.max(0,quota-done)):[],rep:left>0?rep:[]};
+}
+const blad=(id,q)=>`<button class="bl" data-bl="${id}" data-q="${q?1:''}">Coś tu nie gra? Skopiuj zgłoszenie błędu</button><p class="blm" role="status"></p>`;
 const rate=(id,k='r')=>`<div class="rate" role="group" aria-label="Jak Ci poszło?">${[1,2,3].map(v=>`<button class="s${v}" data-${k}="${id}" data-v="${v}" aria-pressed="${st[id]==v}">${NAZ[v]}</button>`).join('')}</div>`;
 
 function start(){
@@ -98,6 +112,11 @@ function start(){
   $('sum').innerHTML=`<span><b>${c[3]}</b> z ${P.length} umiesz</span>`+[3,2,1].map(v=>`<span><i class="s${v}"></i>${NAZ[v]}: ${c[v]}</span>`).join('')+`<span><i></i>Nieruszone: ${P.length-c[1]-c[2]-c[3]}</span>`;
   $('map').innerHTML=D.map((d,i)=>{const q=P.filter(p=>p.d==i+1),u=q.filter(p=>st[p.id]==3).length;
     return `<div class="dz"><h3><a href="#dzial-${i+1}">${i+1}. ${d.n}</a><span>${u}/${q.length}</span></h3><div class="ts">${q.map(p=>`<a class="t ${cls(p.id)}" href="#q-${p.id}" title="${esc(p.t)}" aria-label="${esc(nr(p)+'. '+p.t+(st[p.id]?' – '+NAZ[st[p.id]]:''))}">${p.n.toLowerCase()}</a>`).join('')}</div></div>`}).join('');
+  const t=plan(),k=t?t.nw.length+t.rep.length:0;
+  $('plan').innerHTML=!t?'<h2>Ułóż plan nauki</h2><p>Podaj datę egzaminu, a rozłożę pytania na dni i przypomnę, co powtórzyć.</p>'
+    :t.left<0?'<h2>Ten egzamin już minął</h2><p>Ustaw nową datę, jeśli uczysz się dalej.</p>'
+    :t.left==0?'<h2>Egzamin jest dzisiaj</h2><p>Przejrzyj już tylko ściągę. Powodzenia!</p><p><a class="btn main" href="#sciaga">Otwórz ściągę</a></p>'
+    :`<h2>${t.left==1?'Jutro egzamin':odm(t.left,'dzień','dni','dni')+' do egzaminu'}</h2>`+(k?`<p>Na dziś: ${[t.nw.length&&odm(t.nw.length,'nowe pytanie','nowe pytania','nowych pytań'),t.rep.length&&odm(t.rep.length,'powtórka','powtórki','powtórek')].filter(Boolean).join(' i ')}.${t.done?` Nowe zrobione dziś: ${t.done}.`:''}${t.quota>40?' To dużo jak na jeden dzień, więc zacznij od działów, które znasz najsłabiej.':''}</p><p><button class="main" id="pgo">Ucz się na dziś</button></p>`:'<p>Plan na dziś zrobiony. Jutro czekają kolejne pytania.</p>');
   const n=by[last]||P.find(p=>!st[p.id]);
   if(last&&n){$('go').href='#q-'+n.id;$('go').textContent='Wróć do: '+n.t}
 }
@@ -112,7 +131,7 @@ function dzial(d){
 }
 function pyt(id){
   const p=by[id],i=P.indexOf(p),a=P[i-1],b=P[i+1];last=id;save();side(p.d,id);
-  $('art').innerHTML=`<p class="up"><a href="#dzial-${p.d}">${D[p.d-1].n}</a></p><h1 style="font-size:clamp(27px,3.8vw,38px)">${nr(p)}. ${esc(p.t)}</h1><p class="q">${esc(p.q)}</p><div class="hum"><b>Po ludzku</b>${p.h}</div><div class="ans"><p class="lab">Odpowiedź na egzamin</p>${p.a}</div><div class="zap"><b>Zapamiętaj</b>${p.z}</div>${rate(id)}<div class="pn">${a?`<a class="btn" href="#q-${a.id}">Poprzednie</a>`:'<span></span>'}${b?`<a class="btn" href="#q-${b.id}">Następne: ${esc(b.t)}</a>`:''}</div>`;
+  $('art').innerHTML=`<p class="up"><a href="#dzial-${p.d}">${D[p.d-1].n}</a></p><h1 style="font-size:clamp(27px,3.8vw,38px)">${nr(p)}. ${esc(p.t)}</h1><p class="q">${esc(p.q)}</p><div class="hum"><b>Po ludzku</b>${p.h}</div><div class="ans"><p class="lab">Odpowiedź na egzamin</p>${p.a}</div><div class="zap"><b>Zapamiętaj</b>${p.z}</div>${rate(id)}<div class="pn">${a?`<a class="btn" href="#q-${a.id}">Poprzednie</a>`:'<span></span>'}${b?`<a class="btn" href="#q-${b.id}">Następne: ${esc(b.t)}</a>`:''}</div>${blad(id)}`;
 }
 function szukaj(){
   const v=S.s=$('szuk').value,w=norm(v.trim()).split(/\s+/).filter(Boolean);
@@ -123,19 +142,19 @@ function szukaj(){
 }
 const inD=(p,d)=>d=='0'||p.d==d;
 function newF(){const k=$('fk').value,d=$('fd').value;
-  const q=mix(P.filter(p=>inD(p,d)&&(k=='a'||(k=='1'?st[p.id]==1||st[p.id]==2:st[p.id]!=3)))).sort((a,b)=>(st[a.id]||1.5)-(st[b.id]||1.5));
-  S.f={d,k,q:q.map(p=>p.id),i:0,o:0,ok:0};fisz()}
+  const t=k=='p'?plan():0,q=k=='p'?(t?[...t.rep,...t.nw].filter(p=>inD(p,d)):[]):mix(P.filter(p=>inD(p,d)&&(k=='a'||(k=='1'?st[p.id]==1||st[p.id]==2:st[p.id]!=3)))).sort((a,b)=>(st[a.id]||1.5)-(st[b.id]||1.5));
+  S.f={d,k,q:q.slice(0,20).map(p=>p.id),i:0,o:0,ok:0};fisz()}
 function fisz(){const f=S.f,p=by[f.q[f.i]];
-  if(!f.q.length){$('fb').innerHTML='<div class="card"><h3>Tu nie ma już nic do powtórki</h3><p>Zmień dział albo wybierz „Wszystkie”.</p></div>';return}
-  if(!p){$('fb').innerHTML=`<div class="card"><p class="big">${f.ok}/${f.q.length}</p><h3>Koniec talii</h3><p>Tyle pytań oznaczyłeś jako „Umiem”. Resztę warto przerobić jeszcze raz.</p></div><div class="act"><button class="main" id="fnew">Następna runda</button></div>`;return}
-  $('fb').innerHTML=`<div class="bar"><i style="width:${f.i/f.q.length*100}%"></i></div><div class="card"><span class="meta">${f.i+1} z ${f.q.length}, ${D[p.d-1].n}</span><h3>${esc(p.t)}</h3><p>${esc(p.q)}</p>${f.o?`<div class="hum"><b>Po ludzku</b>${p.h}</div><p><b>${p.z}</b></p><a href="#q-${p.id}">Pełna odpowiedź</a>`:''}</div><div class="act">${f.o?rate(p.id,'f'):'<button class="main" id="fo">Pokaż odpowiedź</button>'}</div>`;
+  if(!f.q.length){$('fb').innerHTML='<div class="card">'+(f.k=='p'&&!ed?'<h3>Najpierw podaj datę egzaminu</h3><p>Ustawisz ją na <a href="#start">mapie</a>. Wtedy ułożę plan na każdy dzień.</p>':'<h3>Tu nie ma już nic do zrobienia</h3><p>Zmień dział albo wybierz „Wszystkie”.</p>')+'</div>';return}
+  if(!p){$('fb').innerHTML=`<div class="card"><p class="big">${f.ok}/${f.q.length}</p><h3>Koniec rundy</h3><p>Tyle pytań oznaczyłeś jako „Umiem”. Resztę warto przerobić jeszcze raz.</p></div><div class="act"><button class="main" id="fnew">Następna runda</button></div>`;return}
+  $('fb').innerHTML=`<div class="bar"><i style="width:${f.i/f.q.length*100}%"></i></div><div class="card"><span class="meta">${f.i+1} z ${f.q.length}, ${D[p.d-1].n}${st[p.id]?'':', nowe'}</span><h3>${esc(p.t)}</h3><p>${esc(p.q)}</p>${f.o?`<div class="hum"><b>Po ludzku</b>${p.h}</div><p><b>${p.z}</b></p><details ${st[p.id]?'':'open'}><summary>Pełna odpowiedź</summary><div class="ans">${p.a}</div></details>`:''}</div><div class="act">${f.o?rate(p.id,'f'):'<button class="main" id="fo">Pokaż odpowiedź</button>'}</div>`;
 }
 function newZ(){const d=$('zd').value;let q=mix(Z.map((z,i)=>i).filter(i=>inD(by[Z[i].id],d)));if(d=='0')q=q.slice(0,20);
   S.z={d,q:q.map(i=>({i,o:mix([0,1,2,3]),a:-1})),n:0};quiz()}
 function quiz(){const s=S.z,c=s.q[s.n],good=s.q.filter(x=>x.a==0).length;
   if(!c){const w=s.q.filter(x=>x.a!=0);$('zb').innerHTML=`<div class="card"><p class="big">${good}/${s.q.length}</p><h3>${good==s.q.length?'Komplet punktów':good>=s.q.length*.6?'Dobry wynik':'Jest co powtórzyć'}</h3>${w.length?'<p>Wróć do tych pytań:</p><ul>'+w.map(x=>{const p=by[Z[x.i].id];return `<li><a href="#q-${p.id}">${esc(p.t)}</a></li>`}).join('')+'</ul>':''}</div><div class="act"><button class="main" id="znew">Jeszcze raz</button></div>`;return}
   const z=Z[c.i],p=by[z.id],done=c.a>=0;
-  $('zb').innerHTML=`<div class="bar"><i style="width:${s.n/s.q.length*100}%"></i></div><div class="card"><span class="meta">${s.n+1} z ${s.q.length}, ${D[p.d-1].n}</span><h3>${esc(z.q)}</h3><div class="opt">${c.o.map((o,k)=>`<button data-o="${o}" ${done?'disabled':''} class="${done?(o==0?'good':o==c.a?'bad':''):''}">${'ABCD'[k]}. ${esc(z.o[o])}</button>`).join('')}</div><div role="status">${done?`<p><b>${c.a==0?'Dobrze.':'Źle.'}</b> ${esc(z.w)}</p><a href="#q-${p.id}">Przeczytaj całe pytanie</a>`:''}</div></div>${done?'<div class="act"><button class="main" id="znext">Dalej</button></div>':''}`;
+  $('zb').innerHTML=`<div class="bar"><i style="width:${s.n/s.q.length*100}%"></i></div><div class="card"><span class="meta">${s.n+1} z ${s.q.length}, ${D[p.d-1].n}</span><h3>${esc(z.q)}</h3><div class="opt">${c.o.map((o,k)=>`<button data-o="${o}" ${done?'disabled':''} class="${done?(o==0?'good':o==c.a?'bad':''):''}">${'ABCD'[k]}. ${esc(z.o[o])}</button>`).join('')}</div><div role="status">${done?`<p><b>${c.a==0?'Dobrze.':'Źle.'}</b> ${esc(z.w)}</p><a href="#q-${p.id}">Przeczytaj całe pytanie</a><br>${blad(p.id,1)}`:''}</div></div>${done?'<div class="act"><button class="main" id="znext">Dalej</button></div>':''}`;
 }
 function newE(){const n=+$('en').value,d=mix(D.map((x,i)=>i+1)).slice(0,n);
   S.e={q:d.map(x=>mix(P.filter(p=>p.d==x))[0].id),end:Date.now()+$('et').value*6e4,stop:0};egz()}
@@ -163,24 +182,29 @@ document.addEventListener('click',ev=>{
   if(g.r){set(g.r,+g.v,1);b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',st[g.r]==x.dataset.v));if(!$('v-q').hidden){const y=scrollY;side(by[g.r].d,g.r);scrollTo(0,y)}}
   else if(g.f){set(g.f,+g.v);if(g.v==3)S.f.ok++;S.f.i++;S.f.o=0;fisz()}
   else if(g.o){S.z.q[S.z.n].a=+g.o;quiz();$('znext').focus({preventScroll:true})}
-  else if(g.fd){$('fd').value=g.fd;newF();go('fiszki')}
+  else if(g.fd){$('fd').value=g.fd;$('fk').value='x';newF();go('fiszki')}
   else if(g.zd){$('zd').value=g.zd;newZ();go('quiz')}
+  else if(g.bl){const p=by[g.bl],t=`Błąd na stronie: ${D[p.d-1].n}, ${nr(p)}. ${p.t} (nr ${p.id}${g.q?', quiz':''}). Co jest nie tak: `,m=b.nextElementSibling;
+    const no=()=>m.textContent='Skopiuj ręcznie: '+t;try{navigator.clipboard.writeText(t).then(()=>m.textContent='Skopiowane. Wklej na grupie i dopisz, co jest nie tak.',no)}catch(e){no()}}
+  else if(b.id=='pgo'){$('fd').value='0';$('fk').value='p';newF();go('fiszki')}
   else if(b.id=='fo'){S.f.o=1;fisz()}else if(b.id=='fnew')newF();else if(b.id=='znext'){S.z.n++;quiz()}else if(b.id=='znew')newZ();
   else if(b.id=='enew')newE();else if(b.id=='estop'){S.e.stop=1;egz()}
   else if(b.id=='cp'){const k=P.map(p=>st[p.id]||0).join('');$('kod').value=k;navigator.clipboard?.writeText(k).then(()=>$('kmsg').textContent='Kod skopiowany.',()=>$('kmsg').textContent='Zaznacz kod w polu i skopiuj go ręcznie.')}
-  else if(b.id=='wcz'){const k=$('kod').value.trim();if(!/^[0-3]+$/.test(k)||k.length!=P.length)$('kmsg').textContent='To nie jest pełny kod postępu. Skopiuj go jeszcze raz z drugiego urządzenia.';else{P.forEach((p,i)=>{if(+k[i])st[p.id]=+k[i];else delete st[p.id]});save();start();$('kmsg').textContent='Postęp wczytany.'}}
-  else if(b.id=='zer'){if(b.dataset.c){st={};last='';save();start();$('go').href='#q-1-1';$('go').textContent='Zacznij od pierwszego';delete b.dataset.c;b.textContent='Wyczyść postęp';$('kmsg').textContent='Postęp wyczyszczony.'}else{b.dataset.c=1;b.textContent='Na pewno? Kliknij jeszcze raz'}}
+  else if(b.id=='wcz'){const k=$('kod').value.trim();if(!/^[0-3]+$/.test(k)||k.length!=P.length)$('kmsg').textContent='To nie jest pełny kod postępu. Skopiuj go jeszcze raz z drugiego urządzenia.';else{sd={};fd={};P.forEach((p,i)=>{if(+k[i]){st[p.id]=+k[i];sd[p.id]=day()}else delete st[p.id]});save();start();$('kmsg').textContent='Postęp wczytany.'}}
+  else if(b.id=='zer'){if(b.dataset.c){st={};sd={};fd={};last='';save();start();$('go').href='#q-1-1';$('go').textContent='Zacznij od pierwszego';delete b.dataset.c;b.textContent='Wyczyść postęp';$('kmsg').textContent='Postęp wyczyszczony.'}else{b.dataset.c=1;b.textContent='Na pewno? Kliknij jeszcze raz'}}
 });
 document.addEventListener('keydown',e=>{if(/INPUT|SELECT|BUTTON|SUMMARY/.test(e.target.tagName)||e.ctrlKey||e.altKey||e.metaKey)return;const m=location.hash.match(/^#q-(.+)$/);if(!m||!by[m[1]])return;const i=P.indexOf(by[m[1]]),n=e.key=='ArrowRight'?P[i+1]:e.key=='ArrowLeft'?P[i-1]:0;if(n)go('q-'+n.id)});
 $('fd').innerHTML=$('zd').innerHTML='<option value="0">Wszystkie działy</option>'+D.map((d,i)=>`<option value="${i+1}">${i+1}. ${d.n}</option>`).join('');
+$('ed').value=ed;$('ed').onchange=()=>{ed=$('ed').value;save();S.f=null;$('fk').value=ed?'p':'x';start()};$('fk').value=ed?'p':'x';
 $('fd').onchange=$('fk').onchange=newF;$('zd').onchange=newZ;$('szuk').oninput=szukaj;
 addEventListener('hashchange',route);
 const hot=window.claude?.hot;hot?.snapshot?.(()=>S);
 async function boot(d){
-  try{const g=async u=>{const r=await fetch(u);if(!r.ok)throw 0;return r.json()};[P,Z]=await Promise.all([g('pytania.json'),g('quiz.json')])}
+  try{const g=async u=>{const r=await fetch(u,{cache:'no-cache'});if(!r.ok)throw 0;return r.json()};[P,Z]=await Promise.all([g('pytania.json'),g('quiz.json')])}
   catch(e){$('map').innerHTML='<p>Nie udało się wczytać pytań. Sprawdź internet i odśwież stronę.</p>';return}
   P.forEach(p=>{by[p.id]=p;p.kt=norm(p.t);p.kq=norm(p.q);p.k=norm([p.t,p.q,p.h,p.z,p.a].join(' ').replace(/<[^>]*>/g,' '))});
   if(d&&typeof d=='object'){for(const k in S)if(d[k])S[k]=d[k];if(S.f){$('fd').value=S.f.d;$('fk').value=S.f.k}if(S.z)$('zd').value=S.z.d;$('szuk').value=S.s||''}
+  P.forEach(p=>{if(st[p.id]&&!sd[p.id])sd[p.id]=day()});
   route();
 }
 hot?.ready?hot.ready(boot):boot(hot?.data);
